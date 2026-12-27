@@ -40,7 +40,8 @@ export default function DemoPage() {
           <h1 className="max-w-[18ch]">Click through a freight tender yourself.</h1>
           <p className="lead mt-6 max-w-[58ch] text-ink-2">
             The live demo is RFQ Intelligence with sample data. A guided tour follows one RFQ from the
-            customer&apos;s file to the award in six stops.
+            customer&apos;s file to the award in six stops. That RFQ is ocean containers; the RFQ list also has an
+            LCL and an air freight sample.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href={`${RFQ_DEMO}/?tour=1`} target="_blank" rel="noopener noreferrer" className="btn">Start the tour</a>
