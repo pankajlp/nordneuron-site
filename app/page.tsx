@@ -19,13 +19,13 @@ const facts = [
   { value: "Free", label: "pilot on 5 of your own RFQs" },
 ];
 
-const capabilityTags = ["Excel, CSV and PDF tenders", "Carrier contracts", "Pricing desk routing", "Cell-by-cell merge", "Multi-currency all-in", "Tender rounds", "Award per line", "Audit log", "Private install"];
+const capabilityTags = ["Ocean FCL, LCL and air", "Excel, CSV and PDF tenders", "Carrier contracts", "Pricing desk routing", "Cell-by-cell merge", "Multi-currency all-in", "Tender rounds", "Award per line", "Audit log", "Private install"];
 
 // Three real screens, in the order a tender meets them.
 const showcase = [
   { slug: "carrier-contracts", title: "Start with the rates you already have", text: "Carrier contracts fill the lanes they cover, each cell naming its contract and row. Your desks price only the gaps." },
   { slug: "returns-and-merge", title: "Check every return before it counts", text: "See how many cells each team changed, anything outside its part, and the problems to settle before you merge." },
-  { slug: "currency-and-all-in", title: "One all-in price per container", text: "Buy price, margin and price per day on every lane, in one currency. A lane without a rate stays empty." },
+  { slug: "currency-and-all-in", title: "One all-in price per lane", text: "Per container, per freight ton for LCL, per kg for air. Buy price, margin and price per day on every lane, in one currency. A lane without a rate stays empty." },
 ];
 
 const structuredData = {

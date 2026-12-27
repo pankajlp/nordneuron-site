@@ -41,11 +41,12 @@ export const solutions: Solution[] = [
     name: "RFQ and tender intake",
     tagline: "The customer's file, in their layout, read into one standard lane template.",
     problem:
-      "Every customer sends a different spreadsheet: their own columns, port spellings and container codes. Someone retypes it before pricing can start.",
+      "Every customer sends a different spreadsheet: their own columns, port and airport spellings, and container codes. Someone retypes it before pricing can start.",
     capabilities: [
+      { title: "FCL, LCL and air", detail: "The freight mode is read from the file, with the reason shown, and you can change it. FCL and LCL lanes can share one RFQ; air lanes get their own." },
       { title: "Any layout", detail: "Excel, CSV and PDF tender tables are read without changing the customer's file." },
       { title: "Column mapping you check", detail: "Each column gets a proposed meaning, shown beside the customer's own definition. You confirm or correct it." },
-      { title: "UN/LOCODE ports", detail: "Port names that clearly name one port are matched; ambiguous ones, such as inland depots or names used in two countries, are listed for you to pick." },
+      { title: "Ports and airports", detail: "Names that clearly mean one place are matched to a UN/LOCODE port or an IATA airport. Unclear ones, such as inland depots or cities with several airports, are listed for you to pick." },
       { title: "Containers and terms", detail: "Container and movement types are checked. Anything not understood is marked before it reaches a pricing desk." },
       { title: "Remembered per customer", detail: "Save the mapping and the next RFQ from the same customer is mapped for you." },
     ],
@@ -95,7 +96,7 @@ export const solutions: Solution[] = [
       "The rate is often already agreed, in a carrier's sheet nobody has opened since it was signed. Desks price the same lane again, or miss that the contract has expired.",
     capabilities: [
       { title: "One contract library", detail: "Carrier rate sheets in Excel, CSV or PDF, in the carrier's own layout, kept with their validity dates." },
-      { title: "Pre-fill in one step", detail: "Empty ocean-freight lanes get the cheapest valid contract rate, compared all-in within one currency. You see every lane before saving." },
+      { title: "Pre-fill in one step", detail: "Empty container lanes get the cheapest valid contract rate, compared all-in within one currency. You see every lane before saving. LCL and air lanes are priced by your desks." },
       { title: "Every cell has a source", detail: "Each filled cell names the contract and the row it came from." },
       { title: "Send only the gaps", detail: "Pricing desks can receive just the lanes no contract covers." },
       { title: "Expired means unused", detail: "Rates that are out of date, or have no validity dates, are never used to fill a lane." },
@@ -110,9 +111,9 @@ export const solutions: Solution[] = [
     name: "Pricing desk routing",
     tagline: "Each pricing team gets one file with only its lanes and only its columns.",
     problem:
-      "Origin, ocean and destination are priced by different desks. Splitting the lanes by hand, emailing them and chasing replies takes days.",
+      "Origin, main freight and destination are priced by different desks. Splitting the lanes by hand, emailing them and chasing replies takes days.",
     capabilities: [
-      { title: "A routing table", detail: "Set once: which team prices which leg, for which country, subregion or region. Specific rules win over broad ones." },
+      { title: "A routing table", detail: "Set once: which team prices which leg, for which country, subregion or region, and for ocean, LCL or air. Specific rules win over broad ones." },
       { title: "Split in one click", detail: "Team files are prepared per round. Lanes without a team are shown, so none is missed." },
       { title: "Send with a check", detail: "Read each email before it goes, and confirm the number of emails and addresses. Or download every file and send them yourself." },
       { title: "Who you're waiting for", detail: "Each team shows as waiting, with its reply-by date, and turns orange when a reply is late." },
@@ -130,7 +131,7 @@ export const solutions: Solution[] = [
       "Returned spreadsheets come back with edited lane data, overwritten legs and text in price columns. Merging them by hand is where errors slip in.",
     capabilities: [
       { title: "Cell-by-cell review", detail: "See what each team filled or changed, and any change outside its part." },
-      { title: "Problems flagged", detail: "Text in a number column, a missing ocean freight and similar problems are listed before you accept." },
+      { title: "Problems flagged", detail: "Text in a number column, a missing freight rate and similar problems are listed before you accept." },
       { title: "Accept, reject, replace", detail: "A corrected file replaces the older one. Two teams changing the same cell blocks the merge until you choose." },
       { title: "A full history", detail: "Each merge creates the next round, and every changed cell keeps the team that changed it." },
       { title: "Shared mailbox", detail: "Where it's set up, returns are read from the pricing mailbox. The mailbox is only read, never changed." },
@@ -146,7 +147,7 @@ export const solutions: Solution[] = [
     tagline: "A starting rate for each lane, always with the history it came from.",
     problem: "Pricing teams answer the same lanes again and again, but last quarter's quotes are buried in old files.",
     capabilities: [
-      { title: "Your own history first", detail: "The exact lane from your own past quotes, then the nearest comparable lane, labelled as such." },
+      { title: "Your own history first", detail: "For container lanes: the exact lane from your own past quotes, then the nearest comparable lane, labelled as such." },
       { title: "Always a named basis", detail: "Every suggested rate says what it's based on, so your team can judge it." },
       { title: "No history, no number", detail: "A lane with no comparable history is returned unpriced, never filled with a guess." },
     ],
@@ -157,11 +158,12 @@ export const solutions: Solution[] = [
     group: "price",
     icon: "Coins",
     name: "Currency and all-in pricing",
-    tagline: "Every desk's currency converted to one all-in price per container.",
+    tagline: "Every desk's currency converted to one all-in price: per container, per freight ton for LCL, per kg for air.",
     problem: "Desks quote in different currencies and charge structures, so lanes can't be compared until someone converts them.",
     capabilities: [
       { title: "Rates for the round", detail: "Fetch central-bank rates or enter the rates your company uses, saved per round." },
-      { title: "All-in per container", detail: "The total per lane in the target currency, and per day where the transit time is known." },
+      { title: "All-in per lane", detail: "The total in the target currency, and per day where the transit time is known." },
+      { title: "LCL and air rules", detail: "LCL uses the greater of tonnes and cubic metres. Air uses chargeable weight and the weight break of the lane's average shipment. Minimum charges apply when they are higher." },
       { title: "Tender portal check", detail: "Cells the customer's tender portal would reject are listed per lane." },
       { title: "Missing stays missing", detail: "A lane without an exchange rate shows an empty all-in price, never 0." },
     ],
@@ -207,7 +209,7 @@ export const solutions: Solution[] = [
     problem: "Each tender is answered and forgotten. The patterns across them, by lane, carrier and customer, never get seen.",
     capabilities: [
       { title: "Per RFQ", detail: "Lines and margin, reasons lanes were not quoted, shipping lines, cost components and a lane breakdown per round." },
-      { title: "Across RFQs", detail: "A lane brief, abnormal quotes, price volatility, carriers and recommendations." },
+      { title: "Across RFQs", detail: "A lane brief, abnormal quotes, price volatility, carriers and recommendations. Price comparisons cover container lanes; LCL and air quotes are listed apart." },
       { title: "One currency", detail: "Every amount is compared in USD using each round's saved exchange rate. Lanes without a rate are listed, not dropped silently." },
       { title: "Only your data", detail: "Every analysis uses the RFQs you uploaded, never sample or invented data." },
     ],

@@ -17,7 +17,7 @@ export default function Hero() {
           <p className="lead mt-6 text-ink-2">
             The customer&apos;s RFQ arrives as Excel, PDF or an email. RFQ Intelligence maps it to your lane
             template, splits it to your pricing teams, merges their returns and fills in the customer&apos;s
-            file, with a suggested rate from your history on each lane. For ocean forwarders and NVOCCs anywhere.
+            file, with rate suggestions from your history on container lanes. For ocean FCL, LCL and air freight.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/rfq#pilot" className="btn">Try it free on 5 RFQs</Link>

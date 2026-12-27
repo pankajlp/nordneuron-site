@@ -15,17 +15,18 @@ What RFQ Intelligence does today:
 ${catalogue}
 
 Limits to state when relevant:
-- Ocean FCL tenders today.
+- Freight modes: ocean FCL, LCL and air freight RFQs. FCL and LCL lanes can share one RFQ; air lanes need an RFQ of their own.
+- Container lanes only for now: suggested rates from history, pre-fill from carrier contracts, and price comparisons across RFQs.
 - From carrier contracts it reads ocean freight, BAF, terminal handling charges, transit time and transhipment port.
 - The RFQ mailbox is read only when a user presses the button, and nothing is created or sent by itself.
 
 Live demo: rfq.nordneuron.com (read-only, sample data, no sign-up).
 
 Current offer: Free RFQ pilot for freight forwarders (nordneuron.com/rfq)
-- Who it is for: freight forwarders and NVOCCs in any country that answer customer RFQs and tenders (ocean FCL today), mainly their pricing and tender teams.
+- Who it is for: freight forwarders and NVOCCs in any country that answer customer RFQs and tenders (ocean FCL, LCL and air), mainly their pricing and tender teams.
 - What the product does: takes the customer's RFQ file in any format into a standard lane template, splits the lanes to the pricing teams, merges what they return and fills in the customer's own file, with suggested rates from the forwarder's own history.
 - What they send: 5 real RFQs in any format (Excel, CSV, PDF, Word, forwarded email) plus their rate sheet or a few past quotes if available. Upload limit on the form is 4 MB in total; larger files can be emailed to contact@nordneuron.com.
-- What they get back: within 24 hours (working days), a clean lane table per RFQ (POL, POD, equipment, volume) with a suggested rate matched to the nearest lane in their own rate history, and a note on what each rate is based on.
+- What they get back: within 24 hours (working days), a clean lane table per RFQ (origin, destination, equipment, volume) with, for container lanes, a suggested rate matched to the nearest lane in their own rate history, and a note on what each rate is based on.
 - Cost: free, no obligation. If it saves time, the next step is a conversation about running it every week.
 - Data: each customer's data is kept separate and never shown to or used for anyone else; files are deleted on request; during the pilot a person reviews every output before it is sent.
 - How to start: the form at nordneuron.com/rfq#pilot, or email contact@nordneuron.com.

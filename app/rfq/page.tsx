@@ -40,11 +40,11 @@ const pains = [
 const steps = [
   {
     title: "Send 5 real RFQs",
-    description: "Any format: Excel, CSV, PDF or forwarded email. Add your current rate sheet or a few past quotes if you can.",
+    description: "Ocean FCL, LCL or air, in any format: Excel, CSV, PDF or forwarded email. Add your current rate sheet or a few past quotes if you can.",
   },
   {
     title: "We build your lane tables",
-    description: "Every lane extracted into one clean format (POL, POD, equipment, volume), matched to the nearest rate in your own history.",
+    description: "Every lane extracted into one clean format (origin, destination, equipment, volume). Container lanes are matched to the nearest rate in your own history.",
   },
   {
     title: "Get it back within 24 hours",
